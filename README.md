@@ -7,17 +7,18 @@ gin + mysql + redis
 
 # 目录结构
 
-[//]: # (项目目录结构)
-    ├── api
-    │   ├── controller    # 路由注册与请求入口
-    │   ├── dao           # 数据库处理、数据模型实例
-    │   ├── errorEnum     # 业务错误码枚举
-    │   └── logic         # 核心业务逻辑
-    ├── config            # 配置解析、注入相关代码
-    ├── handler           # 全局中间件
-    ├── pkg               # 通用工具函数
-    ├── serve             # Gin 服务初始化、启动逻辑
-    ├── config.yaml       # 基础配置
-    ├── config_dev.yaml   # 开发环境配置
-    ├── config_pro.yaml   # 生产环境配置
-    └── main.go           # 程序入口
+```
+├── api
+│   ├── controller    # 路由注册、请求入口
+│   ├── dao           # 数据库操作、数据实例
+│   ├── errorEnum     # 公共错误枚举
+│   └── logic         # 业务逻辑实现
+├── config            # 配置加载、注入逻辑
+├── handler           # 公共中间件（日志、鉴权、限流、异常捕获等）
+├── pkg               # 公共工具包
+├── serve             # gin 服务启动封装
+├── config.yaml       # 基础公共配置
+├── config_dev.yaml   # 开发环境配置
+├── config_pro.yaml   # 生产环境配置
+└── main.go           # 项目入口启动文件
+```
