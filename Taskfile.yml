@@ -6,8 +6,17 @@ vars:
   GREETING: Hello, world!
 
 tasks:
-  default:
-    desc: Print a greeting message
+  air:
+    desc: 热加载启动
     cmds:
-      - echo "{{.GREETING}}"
+      - air
+  dev:
+    desc: 启动开发环境
+    cmds:
+      - go run main.go -e dev
+    silent: true
+  pro:
+    desc: 启动生产环境
+    cmds:
+      - go run main.go -e pro
     silent: true

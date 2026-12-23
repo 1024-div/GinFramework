@@ -32,6 +32,6 @@ func (l *UserLogic) UserRegister(registerRequest *request.UserRegisterRequest) (
 		return nil, errorEnum.UserRegisterError
 	}
 	return &response.UserRegisterResponse{
-		OK: true,
+		OK: false,
 	}, nil
 }

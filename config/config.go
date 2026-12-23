@@ -3,14 +3,15 @@ package config
 import (
 	"fmt"
 
+	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
 )
 
 type Config struct {
 	AppName string `mapstructure:"AppName"`
 	Version string `mapstructure:"Version"`
-	Mode    string `mapstructure:"Mode"`
 	Port    string `mapstructure:"Port"`
+	Mode    string `mapstructure:"Mode"`
 }
 
 type ConfigEnv struct {
@@ -65,7 +66,23 @@ func LoadConfig() error {
 		fmt.Printf("配置文件载入失败，请检查配置文件格式: %s\n", UnmarshalErr)
 		return UnmarshalErr
 	}
-	// 读取环境配置文件 dev pro
+
+	// 定义环境参数，默认 dev
+	env := pflag.StringP("env", "e", "pro", "运行环境：dev / pro")
+	pflag.Parse()
+
+	// 绑定到 viper
+	_ = viper.BindPFlag("env", pflag.Lookup("env"))
+
+	// 根据环境选择配置文件名
+	switch *env {
+	case "pro":
+		fmt.Println("启动生产环境.....")
+		Conf.Mode = "pro"
+	default:
+		fmt.Println("启动开发环境.....")
+		Conf.Mode = "dev"
+	}
 	path := fmt.Sprintf("./config_%s.yaml", Conf.Mode)
 	viper.SetConfigFile(path)
 	if err = viper.ReadInConfig(); err != nil {

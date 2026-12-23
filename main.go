@@ -13,7 +13,10 @@ func main() {
 		return
 	}
 	// 加载日志配置
-	config.InitLogger()
+	if err := config.InitLogger(); err != nil {
+		fmt.Printf("日志目录创建读取失败....")
+		return
+	}
 	defer config.Logger.Sync()
 	// 加载mysql
 	if err := config.InitMysql(); err != nil {

@@ -1,26 +1,26 @@
 Mysql:
-  Host: "127.0.0.1"
+  Host: "192.168.18.101"
   Port: "3306"
-  Database: "test"
+  Database: "xungan"
   UserName: "root"
-  Password: "root123"
+  Password: "root123456"
   MaxOpen: 20
   MaxIdle: 10
   MaxLifetime: 1 #单位小时
   MaxIdleTime: 30 #分钟
 
 Redis:
-  Host: "127.0.0.1"
-  Port: "1306"
+  Host: "192.168.18.101"
+  Port: "6379"
   Db: 0
-  Password: "root123"
+  Password: "qwe8877321"
   MaxRetries: 3
   MinRetryBackoff: 8  #分钟
   MaxRetryBackoff: 512  #分钟
   PoolSize: 10
 
 Logger:
-  Level: "Info"
+  Level: "info"
   Path: "./log/log.txt"
   MaxSize: 200
   MaxAge: 7
