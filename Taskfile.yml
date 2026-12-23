@@ -13,10 +13,12 @@ tasks:
   dev:
     desc: 启动开发环境
     cmds:
+      - echo "启动开发环境"
       - go run main.go -e dev
     silent: true
   pro:
     desc: 启动生产环境
     cmds:
+      - echo "启动生产环境"
       - go run main.go -e pro
     silent: true

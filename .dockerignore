@@ -1,0 +1,12 @@
+.git
+node_modules
+vendor
+logs
+*.env
+.DS_Store
+.gitignore
+.air.toml
+.idea
+README.md
+Taskfile.yml
+config_dev.yaml
