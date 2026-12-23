@@ -4,12 +4,20 @@ Mysql:
   Database: "xungan"
   UserName: "root"
   Password: "root123456"
+  MaxOpen: 20
+  MaxIdle: 10
+  MaxLifetime: 1 #单位小时
+  MaxIdleTime: 30 #分钟
 
 Redis:
   Host: "192.168.18.101"
   Port: "6379"
   Db: 0
   Password: "qwe8877321"
+  MaxRetries: 3
+  MinRetryBackoff: 8  #分钟
+  MaxRetryBackoff: 512  #分钟
+  PoolSize: 10
 
 Logger:
   Level: "Debug"

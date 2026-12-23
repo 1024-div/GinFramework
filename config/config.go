@@ -20,18 +20,26 @@ type ConfigEnv struct {
 }
 
 type MysqlConfig struct {
-	Host     string `mapstructure:"Host"`
-	Port     string `mapstructure:"Port"`
-	Username string `mapstructure:"Username"`
-	Password string `mapstructure:"Password"`
-	Database string `mapstructure:"Database"`
+	Host        string `mapstructure:"Host"`
+	Port        string `mapstructure:"Port"`
+	Username    string `mapstructure:"Username"`
+	Password    string `mapstructure:"Password"`
+	Database    string `mapstructure:"Database"`
+	MaxOpen     int    `mapstructure:"MaxOpen"`
+	MaxIdle     int    `mapstructure:"MaxIdle"`
+	MaxLifetime int    `mapstructure:"MaxLifetime"`
+	MaxIdleTime int    `mapstructure:"MaxIdleTime"`
 }
 
 type RedisConfig struct {
-	Host     string `mapstructure:"Host"`
-	Port     string `mapstructure:"Port"`
-	Password string `mapstructure:"Password"`
-	Db       int    `mapstructure:"Db"`
+	Host            string `mapstructure:"Host"`
+	Port            string `mapstructure:"Port"`
+	Password        string `mapstructure:"Password"`
+	Db              int    `mapstructure:"Db"`
+	MaxRetries      int    `mapstructure:"MaxRetries"`
+	MinRetryBackoff int    `mapstructure:"MinRetryBackoff"`
+	MaxRetryBackoff int    `mapstructure:"MaxRetryBackoff"`
+	PoolSize        int    `mapstructure:"PoolSize"`
 }
 
 type LoggerConfig struct {
