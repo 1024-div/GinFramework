@@ -1,0 +1,15 @@
+Mysql:
+  Host: "192.168.18.101"
+  Port: "3306"
+  Database: "xungan"
+  UserName: "root"
+  Password: "root123456"
+
+Redis:
+  Host: "192.168.18.101"
+  Port: "6379"
+  Db: 0
+  Password: "qwe8877321"
+
+Logger:
+  Level: "Debug"

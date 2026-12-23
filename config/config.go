@@ -1,0 +1,73 @@
+package config
+
+import (
+	"fmt"
+
+	"github.com/spf13/viper"
+)
+
+type Config struct {
+	AppName string `mapstructure:"AppName"`
+	Version string `mapstructure:"Version"`
+	Mode    string `mapstructure:"Mode"`
+	Port    string `mapstructure:"Port"`
+}
+
+type ConfigEnv struct {
+	MysqlConfig  `mapstructure:"Mysql"`
+	RedisConfig  `mapstructure:"Redis"`
+	LoggerConfig `mapstructure:"Logger"`
+}
+
+type MysqlConfig struct {
+	Host     string `mapstructure:"Host"`
+	Port     string `mapstructure:"Port"`
+	Username string `mapstructure:"Username"`
+	Password string `mapstructure:"Password"`
+	Database string `mapstructure:"Database"`
+}
+
+type RedisConfig struct {
+	Host     string `mapstructure:"Host"`
+	Port     string `mapstructure:"Port"`
+	Password string `mapstructure:"Password"`
+	Db       int    `mapstructure:"Db"`
+}
+
+type LoggerConfig struct {
+	Level   string `mapstructure:"Level"`
+	Path    string `mapstructure:"Path"`
+	MaxSize int    `mapstructure:"MaxSize"`
+	MaxAge  int    `mapstructure:"MaxAge"`
+}
+
+var Conf = new(Config)
+var ConfEnv = new(ConfigEnv)
+
+func LoadConfig() error {
+	// 读取基础配置文件
+	viper.SetConfigFile("./config.yaml")
+	err := viper.ReadInConfig()
+	if err != nil {
+		fmt.Printf("配置文件读取失败: %s\n", err)
+		return err
+	}
+	UnmarshalErr := viper.Unmarshal(Conf)
+	if UnmarshalErr != nil {
+		fmt.Printf("配置文件载入失败，请检查配置文件格式: %s\n", UnmarshalErr)
+		return UnmarshalErr
+	}
+	// 读取环境配置文件 dev pro
+	path := fmt.Sprintf("./config_%s.yaml", Conf.Mode)
+	viper.SetConfigFile(path)
+	if err = viper.ReadInConfig(); err != nil {
+		fmt.Printf("环境配置文件读取失败: %s\n", err)
+		return err
+	}
+	UnmarshalErr = viper.Unmarshal(ConfEnv)
+	if UnmarshalErr != nil {
+		fmt.Printf("环境配置文件载入失败，请检查配置文件格式: %s\n", UnmarshalErr)
+		return UnmarshalErr
+	}
+	return nil
+}

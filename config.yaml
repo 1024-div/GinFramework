@@ -1,0 +1,4 @@
+AppName: "ginFramework"
+Version: "0.0.1"
+Mode: "dev" # pro || dev
+Port: "8081"
